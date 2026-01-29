@@ -1,0 +1,50 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Post</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-b from-pink-50 via-purple-50 to-white min-h-screen flex flex-col items-center py-10">
+
+    <!-- Post Creation Card -->
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl p-6 flex flex-col space-y-5 hover:shadow-3xl transition duration-500">
+
+        <h2 class="text-2xl font-bold text-purple-700 text-center">Create New Post 📸</h2>
+
+        <!-- Form -->
+        <form method="post" action="{% url 'post_add' %}" enctype="multipart/form-data" class="flex flex-col space-y-4">
+            {% csrf_token %}
+
+            <!-- Caption Textarea -->
+            <textarea name="caption" placeholder="Write your caption..." 
+                      class="w-full p-4 bg-gray-50 text-gray-800 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-500 resize-none h-28 transition"
+                      required>{{ form.caption.value }}</textarea>
+
+            <!-- Image Upload -->
+            <label class="w-full flex flex-col items-center px-4 py-6 bg-purple-50 text-purple-700 rounded-xl shadow-md tracking-wide uppercase border border-purple-300 cursor-pointer hover:bg-purple-100 transition">
+                <svg class="w-8 h-8 mb-2" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                    <path d="M4 3a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H4zm12 2l-4 5-3-4-4 5h10z"/>
+                </svg>
+                <span class="text-sm">Select an image</span>
+                <input type='file' name="image" class="hidden" />
+            </label>
+
+            <!-- Submit Button -->
+            <button type="submit" 
+                    class="w-full bg-gradient-to-r from-purple-500 to-pink-500 hover:from-pink-500 hover:to-purple-500 text-white font-bold py-3 rounded-2xl shadow-lg transition-all duration-300 hover:scale-105">
+                Post
+            </button>
+        </form>
+
+        <!-- Back Button -->
+        <a href="{% url 'post_list' %}" 
+           class="w-full text-center mt-2 bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 rounded-2xl shadow-md transition-all duration-300 hover:scale-105">
+           Back
+        </a>
+
+    </div>
+
+</body>
+</html>

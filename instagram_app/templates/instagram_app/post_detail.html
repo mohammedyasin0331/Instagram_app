@@ -1,0 +1,77 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Post Detail</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gradient-to-b from-pink-50 via-purple-50 to-white min-h-screen py-10 flex flex-col items-center space-y-6">
+
+    <!-- Post Card -->
+    <div class="w-full max-w-lg bg-white rounded-3xl shadow-2xl p-6 hover:shadow-3xl transition duration-500">
+
+        <!-- User Info -->
+        <div class="flex items-center space-x-3 mb-3">
+            <img src="{{ post.user.profile.avatar.url|default:'https://upload.wikimedia.org/wikipedia/en/2/24/Wolverine_Origins.png' }}" 
+                 alt="{{ post.user.username }}" class="w-10 h-10 rounded-full">
+            <p class="font-semibold text-gray-700">{{ post.user.username }}</p>
+        </div>
+
+        <!-- Caption -->
+        <p class="text-gray-800 mb-3">{{ post.caption }}</p>
+
+        <!-- Image -->
+        {% if post.image %}
+        <img src="{{ post.image.url }}" class="w-full rounded-2xl mb-3 shadow-md">
+        {% endif %}
+
+        <!-- Actions: Like -->
+        <div class="flex items-center space-x-4 mb-3">
+            <form method="POST" action="{% url 'like_post' post.id %}">
+                {% csrf_token %}
+                <button type="submit" class="text-2xl transition-transform duration-200 hover:scale-110 focus:outline-none">
+                    {% if request.user in post.likes.all %}
+                        <i class="fa-solid fa-heart text-red-600"></i>
+                    {% else %}
+                        <i class="fa-regular fa-heart text-gray-600 hover:text-red-600"></i>
+                    {% endif %}
+                </button>
+            </form>
+            <span class="text-gray-600 font-medium">{{ post.likes.count }} likes</span>
+        </div>
+
+        <!-- Comments List -->
+        <div class="space-y-2 mb-4">
+            <h3 class="font-semibold text-gray-700">Comments</h3>
+            {% for comment in post.comments.all %}
+            <div class="bg-gray-50 p-3 rounded-xl shadow-sm">
+                <p class="text-gray-700"><span class="font-semibold">{{ comment.user.username }}:</span> {{ comment.text }}</p>
+            </div>
+            {% empty %}
+            <p class="text-gray-500">No comments yet. Be the first!</p>
+            {% endfor %}
+        </div>
+
+        <!-- Add Comment Form -->
+        <form method="POST" class="flex flex-col space-y-2">
+            {% csrf_token %}
+            <textarea name="text" placeholder="Write your comment..." 
+                      class="w-full p-3 bg-gray-50 text-gray-800 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-500 resize-none h-20 transition"
+                      required></textarea>
+            <button type="submit" 
+                    class="bg-purple-600 hover:bg-purple-700 text-white py-2 px-4 rounded-xl shadow-md transition-all duration-300">
+                Comment
+            </button>
+        </form>
+    </div>
+
+    <!-- Back Button -->
+    <a href="javascript:history.back()" 
+       class="bg-purple-600 hover:bg-purple-700 text-white py-2 px-6 rounded-2xl shadow-md mt-6 transition-all duration-300">
+       ← Back
+    </a>
+
+</body>
+</html>
